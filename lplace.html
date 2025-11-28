@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laplace Transform Calculator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7f7ff;
+        padding: 40px;
+        display: flex;
+        justify-content: center;
+      }
+      .container {
+        background: white;
+        padding: 30px;
+        width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        text-align: center;
+        color: #2c3e50;
+      }
+      select,
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #4c63af;
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      #result {
+        margin-top: 15px;
+        padding: 15px;
+        background: #eef0ff;
+        border-radius: 8px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Laplace Transform Calculator</h2>
+
+      <label>Select Function:</label>
+      <select id="functionSelect" onchange="showInputs()">
+        <option value="t">t</option>
+        <option value="t2">t²</option>
+        <option value="exp">e^(a·t)</option>
+        <option value="sin">sin(b·t)</option>
+        <option value="cos">cos(b·t)</option>
+      </select>
+
+      <div id="extraInputs"></div>
+
+      <button onclick="calculateLaplace()">Calculate</button>
+
+      <div id="result"></div>
+    </div>
+
+    <script>
+      function showInputs() {
+        const func = document.getElementById("functionSelect").value;
+        let fields = "";
+
+        if (func === "exp") {
+          fields =
+            '<input type="number" id="a_value" placeholder="Enter value of a">';
+        } else if (func === "sin" || func === "cos") {
+          fields =
+            '<input type="number" id="b_value" placeholder="Enter value of b">';
+        }
+
+        document.getElementById("extraInputs").innerHTML = fields;
+      }
+
+      function calculateLaplace() {
+        const func = document.getElementById("functionSelect").value;
+        let ans = "";
+
+        if (func === "t") {
+          ans = "L{t} = 1 / s²";
+        } else if (func === "t2") {
+          ans = "L{t²} = 2 / s³";
+        } else if (func === "exp") {
+          const a = document.getElementById("a_value").value;
+          ans = `L{e^(${a}t)} = 1 / (s - ${a})`;
+        } else if (func === "sin") {
+          const b = document.getElementById("b_value").value;
+          ans = `L{sin(${b}t)} = ${b} / (s² + ${b}²)`;
+        } else if (func === "cos") {
+          const b = document.getElementById("b_value").value;
+          ans = `L{cos(${b}t)} = s / (s² + ${b}²)`;
+        }
+
+        document.getElementById("result").innerHTML = ans;
+      }
+    </script>
+  </body>
+</html>
